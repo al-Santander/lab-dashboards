@@ -1,0 +1,113 @@
+{
+  "name": "Service Health",
+  "descriptor": {
+    "kind": "dashboard",
+    "parameters": [
+      {
+        "name": "service",
+        "label": "Service",
+        "applyTo": "service",
+        "source": {
+          "type": "observer-label-values",
+          "metric": "lab_http_requests_total",
+          "label": "service"
+        },
+        "default": "all",
+        "appliesToMetrics": ["lab_http_requests_total"]
+      }
+    ],
+    "timeRange": {
+      "from": "now-6h",
+      "to": "now",
+      "refreshIntervalMs": 60000
+    },
+    "root": {
+      "id": "root",
+      "type": "panel:grid",
+      "props": {
+        "columns": 12,
+        "rowHeight": 80,
+        "gap": 12,
+        "cells": [
+          { "id": "c-stat-rate", "nodeId": "stat-rate", "x": 0, "y": 0, "w": 4, "h": 2 },
+          { "id": "c-chart-rate", "nodeId": "chart-rate", "x": 0, "y": 2, "w": 6, "h": 5 },
+          { "id": "c-chart-status", "nodeId": "chart-status", "x": 6, "y": 2, "w": 6, "h": 5 }
+        ]
+      },
+      "children": [
+        {
+          "id": "stat-rate",
+          "type": "panel:single-stat",
+          "props": {
+            "title": "Requests per second",
+            "unit": "req/s",
+            "decimals": 2,
+            "reduce": "last",
+            "icon": "activity",
+            "emptyText": "—"
+          },
+          "dataSource": {
+            "type": "observer-query",
+            "metric": "lab_http_requests_total",
+            "aggregation": "rate",
+            "since": "1h"
+          }
+        },
+        {
+          "id": "chart-rate",
+          "type": "chart:time-series",
+          "props": {
+            "title": "Request rate by service",
+            "markers": {},
+            "height": 300,
+            "yLabelLeft": "req/s",
+            "showLegend": true,
+            "brush": "enabled",
+            "series": [
+              {
+                "query": {
+                  "type": "observer-query",
+                  "metric": "lab_http_requests_total",
+                  "aggregation": "rate",
+                  "groupBy": ["service"],
+                  "topN": 10
+                },
+                "label": "by service",
+                "colorToken": "chart.1",
+                "fill": "none",
+                "axis": "left"
+              }
+            ]
+          }
+        },
+        {
+          "id": "chart-status",
+          "type": "chart:time-series",
+          "props": {
+            "title": "Request rate by status",
+            "markers": {},
+            "height": 300,
+            "yLabelLeft": "req/s",
+            "showLegend": true,
+            "brush": "enabled",
+            "series": [
+              {
+                "query": {
+                  "type": "observer-query",
+                  "metric": "lab_http_requests_total",
+                  "aggregation": "rate",
+                  "groupBy": ["status"],
+                  "topN": 10
+                },
+                "label": "by status",
+                "colorToken": "chart.2",
+                "fill": "none",
+                "axis": "left"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
