@@ -1,0 +1,144 @@
+{
+  "name": "Usage",
+  "descriptor": {
+    "kind": "dashboard",
+    "timeRange": {
+      "from": "now-30d",
+      "to": "now"
+    },
+    "root": {
+      "id": "root",
+      "type": "panel:grid",
+      "props": {
+        "columns": 12,
+        "rowHeight": 80,
+        "gap": 12,
+        "cells": [
+          { "id": "c-bar-modules", "nodeId": "bar-modules", "x": 0, "y": 0, "w": 6, "h": 5 },
+          { "id": "c-tbl-usage", "nodeId": "tbl-usage", "x": 6, "y": 0, "w": 6, "h": 5 },
+          { "id": "c-tbl-funnel", "nodeId": "tbl-funnel", "x": 0, "y": 5, "w": 6, "h": 5 },
+          { "id": "c-tbl-return", "nodeId": "tbl-return", "x": 6, "y": 5, "w": 6, "h": 5 },
+          { "id": "c-tbl-compare", "nodeId": "tbl-compare", "x": 0, "y": 10, "w": 6, "h": 5 },
+          { "id": "c-tbl-vitals", "nodeId": "tbl-vitals", "x": 6, "y": 10, "w": 6, "h": 5 }
+        ]
+      },
+      "children": [
+        {
+          "id": "bar-modules",
+          "type": "panel:bar",
+          "props": {
+            "title": "People per module",
+            "labelField": "module",
+            "valueField": "people",
+            "orientation": "horizontal",
+            "colorToken": "chart.1",
+            "decimals": 0,
+            "emptyText": "Nothing to show for this window."
+          },
+          "dataSource": {
+            "type": "usage",
+            "question": "usage",
+            "groupBy": ["module"],
+            "path": "rows"
+          }
+        },
+        {
+          "id": "tbl-usage",
+          "type": "panel:table",
+          "props": {
+            "title": "Most used",
+            "emptyText": "Nothing to show for this window. Groups with too few people are not listed.",
+            "columns": [
+              { "key": "module", "label": "Module", "type": "text" },
+              { "key": "name", "label": "Name", "type": "text" },
+              { "key": "count", "label": "Uses", "type": "number", "decimals": 0 },
+              { "key": "people", "label": "People", "type": "number", "decimals": 0 }
+            ]
+          },
+          "dataSource": {
+            "type": "usage",
+            "question": "usage",
+            "groupBy": ["module", "name"],
+            "path": "rows"
+          }
+        },
+        {
+          "id": "tbl-funnel",
+          "type": "panel:table",
+          "props": {
+            "title": "Where people stop",
+            "emptyText": "Nothing to show for this window. Groups with too few people are not listed.",
+            "columns": [
+              { "key": "step", "label": "Step", "type": "text" },
+              { "key": "people", "label": "People", "type": "number", "decimals": 0 }
+            ]
+          },
+          "dataSource": {
+            "type": "usage",
+            "question": "funnel",
+            "groupBy": ["step"],
+            "path": "rows"
+          }
+        },
+        {
+          "id": "tbl-return",
+          "type": "panel:table",
+          "props": {
+            "title": "People who come back",
+            "emptyText": "Nothing to show for this window. Groups with too few people are not listed.",
+            "columns": [
+              { "key": "bucket", "label": "Period", "type": "text" },
+              { "key": "people", "label": "People", "type": "number", "decimals": 0 },
+              { "key": "returning", "label": "Came back", "type": "number", "decimals": 0 }
+            ]
+          },
+          "dataSource": {
+            "type": "usage",
+            "question": "return",
+            "bucket": "week",
+            "path": "rows"
+          }
+        },
+        {
+          "id": "tbl-compare",
+          "type": "panel:table",
+          "props": {
+            "title": "This period against the one before",
+            "emptyText": "Nothing to show for this window. Groups with too few people are not listed.",
+            "columns": [
+              { "key": "module", "label": "Module", "type": "text" },
+              { "key": "current", "label": "This period", "type": "number", "decimals": 0 },
+              { "key": "previous", "label": "Before", "type": "number", "decimals": 0 }
+            ]
+          },
+          "dataSource": {
+            "type": "usage",
+            "question": "compare",
+            "groupBy": ["module"],
+            "compare": "previous",
+            "path": "rows"
+          }
+        },
+        {
+          "id": "tbl-vitals",
+          "type": "panel:table",
+          "props": {
+            "title": "Page experience",
+            "emptyText": "Nothing to show for this window. Groups with too few people are not listed.",
+            "columns": [
+              { "key": "module", "label": "Module", "type": "text" },
+              { "key": "name", "label": "Measure", "type": "text" },
+              { "key": "p75", "label": "Typical (p75)", "type": "number", "decimals": 2 }
+            ]
+          },
+          "dataSource": {
+            "type": "usage",
+            "question": "vitals",
+            "groupBy": ["module", "name"],
+            "path": "rows"
+          }
+        }
+      ]
+    }
+  }
+}
