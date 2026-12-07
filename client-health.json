@@ -171,6 +171,7 @@
             "title": "Client errors (24h)",
             "unit": "",
             "decimals": 0,
+            "reduce": "sum",
             "icon": "triangle-alert",
             "emptyText": "\u2014",
             "thresholds": [
@@ -201,6 +202,7 @@
             "title": "Fallback screens (24h)",
             "unit": "",
             "decimals": 0,
+            "reduce": "sum",
             "icon": "octagon-alert",
             "emptyText": "\u2014",
             "thresholds": [
@@ -229,6 +231,7 @@
             "title": "Successful repairs (24h)",
             "unit": "",
             "decimals": 0,
+            "reduce": "sum",
             "icon": "wrench",
             "emptyText": "\u2014"
           },
@@ -250,6 +253,7 @@
             "title": "Release adoptions (24h)",
             "unit": "",
             "decimals": 0,
+            "reduce": "sum",
             "icon": "rocket",
             "emptyText": "\u2014"
           },
@@ -266,6 +270,7 @@
           "type": "chart:time-series",
           "props": {
             "title": "Failures by release",
+            "markers": {},
             "height": 300,
             "yLabelLeft": "errors",
             "showLegend": true,
@@ -295,6 +300,7 @@
           "type": "chart:time-series",
           "props": {
             "title": "Failures by remote",
+            "markers": {},
             "height": 300,
             "yLabelLeft": "errors",
             "showLegend": true,
@@ -323,6 +329,7 @@
           "type": "chart:time-series",
           "props": {
             "title": "Failures by device",
+            "markers": {},
             "height": 300,
             "yLabelLeft": "errors",
             "showLegend": true,
@@ -352,6 +359,7 @@
           "type": "chart:time-series",
           "props": {
             "title": "Failures by kind",
+            "markers": {},
             "height": 300,
             "yLabelLeft": "errors",
             "showLegend": true,
@@ -380,6 +388,7 @@
           "type": "chart:time-series",
           "props": {
             "title": "Repair steps",
+            "markers": {},
             "height": 300,
             "yLabelLeft": "steps",
             "showLegend": true,
@@ -408,6 +417,7 @@
           "type": "chart:time-series",
           "props": {
             "title": "Repair outcomes",
+            "markers": {},
             "height": 300,
             "yLabelLeft": "outcomes",
             "showLegend": true,
@@ -436,6 +446,7 @@
           "type": "chart:time-series",
           "props": {
             "title": "Release adoption over time",
+            "markers": {},
             "height": 300,
             "yLabelLeft": "clients",
             "showLegend": true,
@@ -465,6 +476,7 @@
           "type": "chart:time-series",
           "props": {
             "title": "Release adoption by device",
+            "markers": {},
             "height": 300,
             "yLabelLeft": "clients",
             "showLegend": true,
