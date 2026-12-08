@@ -54,8 +54,7 @@
     ],
     "timeRange": {
       "from": "now-24h",
-      "to": "now",
-      "refreshIntervalMs": 60000
+      "to": "now"
     },
     "root": {
       "id": "root",
@@ -173,7 +172,7 @@
             "decimals": 0,
             "reduce": "sum",
             "icon": "triangle-alert",
-            "emptyText": "\u2014",
+            "emptyText": "—",
             "thresholds": [
               {
                 "op": "gt",
@@ -204,7 +203,7 @@
             "decimals": 0,
             "reduce": "sum",
             "icon": "octagon-alert",
-            "emptyText": "\u2014",
+            "emptyText": "—",
             "thresholds": [
               {
                 "op": "gt",
@@ -233,7 +232,7 @@
             "decimals": 0,
             "reduce": "sum",
             "icon": "wrench",
-            "emptyText": "\u2014"
+            "emptyText": "—"
           },
           "dataSource": {
             "type": "observer-query",
@@ -255,7 +254,7 @@
             "decimals": 0,
             "reduce": "sum",
             "icon": "rocket",
-            "emptyText": "\u2014"
+            "emptyText": "—"
           },
           "dataSource": {
             "type": "observer-query",
