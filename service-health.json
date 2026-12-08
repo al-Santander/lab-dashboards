@@ -18,8 +18,7 @@
     ],
     "timeRange": {
       "from": "now-6h",
-      "to": "now",
-      "refreshIntervalMs": 60000
+      "to": "now"
     },
     "root": {
       "id": "root",
